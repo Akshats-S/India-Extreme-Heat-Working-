@@ -66,18 +66,9 @@ The annual/monthly missing limits follow the commonly used defaults exposed by
 The 90% window-completeness requirement and minimum 10 years are explicit,
 more conservative project choices, not attributed to those software defaults.
 
-Every setting is in `config/heat_metrics.json`. The default reference includes
-all evaluated years, so no in-/out-reference boundary is introduced in the
-primary series. No bootstrap correction is implemented. Using a different
-reference via configuration changes the estimand and can introduce the
-in-/out-reference sampling issue noted by ETCCDI. Such variants must retain
-that caveat and are sensitivity analyses, not certified ETCCDI indices.
+All settings for the heat metrics are in `config/heat_metrics.json`. By default, the reference covers all evaluated years, so the primary series has no break between in-reference and out-of-reference years. No bootstrap correction is implemented. Setting a different reference in the configuration changes the estimand and introduces the in-/out-reference sampling issue noted by ETCCDI. Such variants must keep that caveat; they are sensitivity analyses, not certified ETCCDI indices.
 
-The full-sample reference is retrospective and partly constrains aggregate
-exceedance frequencies near the selected tail probability. It does not force
-each year to have 10% events, and it does not define real-time warning cutoffs.
-Emphasize changes across years/periods rather than interpreting the two
-whole-sample event totals as independent evidence of greater heat severity.
+The full-sample reference is retrospective and partly constrains aggregate exceedance frequencies near the selected tail probability. It does not force each year to have 10% events, and it does not define real-time warning cutoffs. Focus on changes across years and periods rather than reading the two whole-sample event totals as independent evidence of greater heat severity.
 
 ## 5. Interpretation and implementation limits
 
@@ -88,10 +79,4 @@ whole-sample event totals as independent evidence of greater heat severity.
 
 ## 6. Recorded choices
 
-The configuration records two output modes: preliminary temperature-only
-preparation and the extended heat workflow. Both use point/date joins, the
-full calendar, retained grid metadata and explicit missingness without changing
-source temperatures. The final method uses the defaults in section 4. The
-analysis changes one setting at a time for P95, the 2001-2010 reference and
-the 15-day window. These choices were implemented on 31 October 2026 and are
-protected by known-answer and real-data checks recorded in verification-log.md.
+The configuration records two output modes: (i) preliminary temperature-only preparation and (ii) the extended heat workflow. Both use point/date joins, the full calendar, retained grid metadata and explicit missingness without changing source temperatures. The final method follows the default settings outlined in Section 4. The analysis changes one setting at a time: the 95th percentile (P95), the 2001-2010 reference period and the 15-day window. These choices were implemented on 31 October 2026 and are protected by known-answer and real-data checks recorded in verification-log.md.

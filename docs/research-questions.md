@@ -2,77 +2,35 @@
 
 The handout asks for **2-3 candidate research questions** the dataset could answer. For each: the policy relevance and a technique from the course that could plausibly answer it (valuation, instrument comparison, CBA/discounting, or treatment-effect reasoning).
 
-**Status: completed candidate applications within the registered topic.** The
-descriptive temperature comparison is implemented. The applications below
-specify what additional evidence would be needed; they are not claims that
-cost-benefit or treatment-effect estimates have already been produced.
+**Status: completed candidate applications within the registered topic.** The descriptive temperature comparison has been performed. The examples given below show what additional evidence is needed; they are not an assertion that the estimates for cost-benefit analysis or treatment effects have already been made.
 
 ## Primary project question (fixed)
 
 > To what extent has the frequency of extreme nighttime heat changed relative to extreme daytime heat across major Indian cities between 2001 and 2024?
 
-Heat exposure creates adaptation choices about the timing, location and design
-of protective services. Comparing daytime and nighttime patterns supplies
-exposure evidence for those choices. It connects to public provision of
-information and cooling access, budget allocation, distributional concerns,
-and energy-related externalities. These are research motivations; the current
-dataset measures temperatures, not welfare, mortality or electricity demand.
+The impact of heat on how protection is adapted depends on time and spatial variation, as well as the nature of protective actions required.
+Examining differences between day and night patterns provides evidence of exposure that is relevant to these decisions. The problem has to do with the public provision of information and air conditioning, budgeting, distribution, and external effects associated with energy use. These are research motivations; the current dataset measures temperatures, not welfare, mortality or electricity demand.
 
 ## Candidate question 1: the value of extending protection overnight
 
-- **Question:** In which selected cities would extending heat-protection
-  services into the night have the greatest potential net social benefit?
-- **Policy relevance:** Adapting the hours and location of cooling centers,
-  outreach and warnings to an exposure profile that includes high minimum
-  temperatures. Distributional analysis would examine who can actually use
-  the services.
-- **Course technique:** Cost-benefit analysis and discounting. Compare the
-  present value of incremental benefits with investment, operating and
-  maintenance costs under explicit effectiveness assumptions.
-- **What this dataset contributes:** City-specific nighttime exposure
-  frequencies, changes over time and the timing of unusually warm dates.
-  These can define exposure scenarios; they do not directly rank net benefits.
-- **Additional data and assumptions:** Population and vulnerability measures,
-  existing service provision, take-up, incremental service costs, causal
-  effectiveness estimates, values used to monetize benefits, and a stated
-  discount rate. Report sensitivity rather than treating assumed values as
-  observations.
+- **Question:** Which selected urban areas would gain the most from extending heat protection services to nighttime hours in terms of potential net social benefits?
+- **Policy Relevance:** Adjustment of hours of operations and geographical coverage of cooling centers, warnings, and other services that correspond to an exposure pattern with higher minimum temperatures. A distributional analysis will examine how much these services are used within each of the demographic subpopulations.
+- **Course Technique:** Cost-benefit analysis including the effect of discounting where the net social benefits at present value are compared with total costs on the basis of explicit assumptions about their effects.
+- **What this dataset contributes:** The city-specific frequency, time trend, and calendar date of hot days (in terms of nocturnal exposure). These help create exposure scenarios, but they do not give us a direct ranking of net benefits.
+- **Other data and assumptions:** Population size and measures of vulnerability, services provided already, use rates, additional cost of new services, effectiveness estimates of causal impact, monetization of benefits, and explicit discount rate. It should be a sensitivity analysis of assumed parameters and not the observation of values.
 
-## Candidate question 2: comparing adaptation instruments
+## Candidate Question 2: Adaptation Instruments Comparison
 
-- **Question:** How should the choice between subsidized passive/efficient
-  cooling and publicly provided nighttime cooling access vary with local
-  daytime/nighttime exposure patterns?
-- **Policy relevance:** Comparing adaptation instruments under a limited
-  budget, including accessibility and the possibility that private cooling
-  has energy costs or external effects.
-- **Course technique:** Instrument comparison, supported by incidence and
-  distributional reasoning. Compare who receives protection, implementation
-  costs, incentives, coverage and externalities under each instrument.
-- **What this dataset contributes:** A consistent exposure classification
-  and city-period comparison for defining the policy scenarios.
-- **Additional data and assumptions:** Building/housing conditions, costs and
-  take-up of retrofits, access to reliable electricity, cooling-center use,
-  energy savings or demand, emissions factors and effectiveness evidence.
-  One-degree data cannot resolve the cooling effect of a particular roof or
-  neighborhood, so such impacts must come from suitable finer-scale evidence.
+- **Question:** When does the choice between subsidizing passive/efficient cooling vs. nighttime cooling provision shift as a function of local patterns of daytime vs. nighttime exposure?
+- **Policy relevance:** Analysis of adaptation instruments within the constraint of having a limited budget and accessibility, as well as the likelihood of privately supplied cooling having energy consequences or being an externality.
+- **Course Technique:** Comparison of instruments based on incidence and distributional analysis. Compare who gets the protection, cost, incentives, reach, and possible externalities of both instruments.
+- **What this dataset contributes:** Standardized way of defining exposure and a city-period approach to define policy scenarios.
+- **Other data and assumptions:** Structure of buildings and houses, costs and participation in retrofit programs, stability of power access, use of cooling centers, energy savings or energy demand, emission factors, and effectiveness proof. It should be realized that one degree worth of data is not sufficient in order to determine the cooling effect of particular roof and neighborhoods.
 
-## Candidate question 3: evaluating heat-action-plan outcomes
+## Candidate Question 3: Evaluation of Heat Action Plan Outcomes
 
-- **Question:** Did heat-action-plan adoption reduce adverse health outcomes
-  on high-minimum-temperature dates relative to credible comparison cities
-  and periods?
-- **Policy relevance:** Assessing whether response plans protect people when
-  nighttime-proxy temperatures are unusually high, rather than assuming that
-  a plan's existence implies effectiveness.
-- **Course technique:** Treatment-effect reasoning, potentially a carefully
-  justified difference-in-differences or event-study design.
-- **What this dataset contributes:** Daily weather exposure controls and
-  pre-specified warm-day/night indicators. The health outcome, rather than
-  temperature, would be the policy-effect endpoint.
-- **Additional data and identification needs:** Reliable adoption dates and
-  implementation intensity, daily health outcomes, population denominators,
-  appropriate control cities and confounders. Examine pre-trends, concurrent
-  policies, spillovers and reporting changes. Resolve outcome/date alignment
-  for that study. The current descriptive comparison does not establish
-  parallel trends or identify a causal effect.
+- **Question:** Does the use of heat action plans decrease bad health outcomes on days with high minimum temperatures compared to comparison cities and time periods?
+- **Policy relevance:** Determine whether response plans provide protection for populations in cases when temperatures at night are especially high rather than taking it for granted that a plan equals effectiveness.
+- **Course technique:** Treatment-effect analysis with a possible use of a well-justified difference-in-difference or event study approach.
+- **What this data contributes:** Control for weather exposure daily and indicators for warm days and nights. Health outcome will be the policy effect end-point, not just the temperature.
+- **Other data and assumptions:** Adoption date and implementation intensity information, daily health outcomes, population denominator, relevant control cities, confounders. Check pre-trends, concurrent policies, spillovers and reporting changes. Match outcome and dates for your analysis. Descriptive comparison in the current dataset doesn't show parallel trends nor provide a causal effect.

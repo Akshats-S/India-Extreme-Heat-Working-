@@ -1,121 +1,130 @@
 # Data preparation and heat workflow
 
-The numbered steps below describe the shared raw preparation and validation.
-Heat measurements and research variables
-are documented in [methodology.md](methodology.md) and [heat-output-schema.md](heat-output-schema.md).
+This page records how we prepared and checked the two raw files. The heat
+measurements and research variables are described in [methodology.md](methodology.md) and [heat-output-schema.md](heat-output-schema.md).
 
-## Run
+## Running the workflow
 
-Use Python 3.11 or newer; verified with Python 3.12.10. From the repository root:
+We tested the workflow with Python 3.12.10. It requires Python 3.11 or newer.
+These are the commands we used from the repository root.
 
 ```bash
 python -m pip install -r requirements.txt
 python src/prepare_data.py
 ```
 
-This single preparation command audits both raw files, constructs and validates
-the merged panel, fits the fixed seasonal thresholds and writes all seven
-outputs. Use `--skip-heat` for the original temperature-only workflow. No spreadsheet editing is needed.
-The two original CSVs are included in the repository and assessment packages.
-Both packages have passed fresh-stage tests and extracted-ZIP reproduction.
+The preparation command checks both raw files, builds and validates the
+merged panel, fits the fixed seasonal thresholds and writes all seven outputs.
+The same command with `--skip-heat` runs the original temperature-only workflow.
+All preparation takes place in the script, so we did not need to edit a
+spreadsheet. The repository and assessment packages include the two original CSVs. Both packages passed tests from a clean staging directory
+and reproduced the outputs after extraction.
 
 Defaults are relative to the script's repository, so the command also works
-when invoked by absolute path from another working directory. Custom paths:
+when called by its absolute path from another directory. The following example
+shows how the input, configuration and output paths can be supplied explicitly.
 
 ```bash
 python src/prepare_data.py /path/to/fileA.csv /path/to/fileB.csv --cities config/cities.geojson --config config/preparation.json --output-dir data/processed
 ```
 
-The input order and filenames do not determine which variable a file contains.
-Identification uses the `tmax` or `tmin` header. Exactly two files are required.
+The command requires exactly two input files and identifies each variable from
+its `tmax` or `tmin` column header. The files can be supplied in either order.
 
-Read-only audit and automated tests:
+We used the following commands for the read-only audit and automated tests.
 
 ```bash
 python src/audit_raw_data.py
 python -W error -m unittest discover -s tests -v
 ```
 
-The audit prints JSON and never writes files. Both commands use the same
-validation functions, avoiding different rules for auditing and preparation.
-Tests use clearly synthetic city fixtures and known-answer heat calculations;
-real-data acceptance tests are skipped if either original CSV is unavailable.
+The audit prints JSON to the console. Auditing and preparation use the same
+validation functions. The tests use synthetic city data and heat calculations
+with known results. They skip the real-data checks if either original CSV is
+unavailable.
 
-## Exact preparation steps
+## How we prepared the data
 
-1. Read `config/preparation.json`: study dates, coordinate tolerance, explicitly
-   allowed absent records, and optional temperature quality-control bounds.
-   Read the GeoJSON's features in order: index 0 is point_id 0, and so on.
-   Require unique city names and valid longitude/latitude Point coordinates.
-2. Check CSV record widths and exact seven-column schemas, including duplicate
-   headers. Read fields as text before conversion. Reject malformed records,
-   empty files, ambiguous variables, extra columns and missing columns.
-3. Require actual calendar dates in exact `YYYY-MM-DD` format and integer-valued
-   IDs belonging to the city file. Reject out-of-period records and duplicate
-   `(point_id, date)` keys before joining. Rename source `time` to `date`.
-4. Parse temperatures and coordinates as numeric values. Empty or case-insensitive
-   `NA`, `NaN`, `null`, `none` and `N/A` temperature tokens are recognized as
-   missing and reported as errors in an existing source record. Reject other
-   nonnumeric tokens, infinity, and missing/nonfinite coordinate values.
-   No undocumented numeric sentinel (such as -999) is silently recoded.
-5. Validate point coordinates against the GeoJSON to within the configured
-   tolerance (default 0.000001 degrees). Require geographic grid bounds and a
-   constant exported cell per point within each file. Retain the supplied cell
-   coordinates; do not calculate a new city-to-grid assignment.
-6. Construct every combination of configured city and calendar date, including
-   leap days. Attach city names and canonical point coordinates from the GeoJSON.
-   Join each temperature file on `(point_id, date)` with a one-to-one check.
-   Preserve Tmax and Tmin cell coordinates in separate columns. For an absent
-   record, leave its temperature and cell metadata blank; set its missing flags.
-   Point coordinates are location metadata, so they remain available from the
-   GeoJSON even for absent records. Differences within the coordinate tolerance
-   are standardized to these canonical point coordinates in the output.
-7. Report matched, Tmax-only, Tmin-only and neither-present records. Require
-   matching Tmax/Tmin grid coordinates wherever both records exist. Reject
-   Tmin greater than Tmax. Require the expected panel length and unique
-   city/date and point/date combinations.
-8. Detect all missing source records against the complete calendar, including
-   entirely missing cities. Only explicitly configured absent keys are allowed
-   as warnings. Other absent keys and missing temperatures in existing records
-   fail validation. The default whitelist contains Guwahati, 2005-06-26; the
-   actual presence/absence in each file is calculated, not assumed. A repaired
-   source containing that observation is also accepted and reported as present.
-9. Count coverage and missing values per city and year. Sort the daily table
-   by `point_id`, then `date`; fix column order; serialize dates consistently and
-   numeric values with 17 significant digits. There is no temperature rounding,
-   imputation, averaging, interpolation, outlier deletion or unit conversion.
-10. In the default workflow, validate the source metadata/grid, fit thresholds,
-    attach nullable indicators and build annual/period summaries as specified
-    in [methodology.md](methodology.md). Only then publish the validated CSVs
-    and JSON/text reports. With `--skip-heat`, publish the preliminary outputs.
-    Outputs contain no current
-    timestamp or absolute input paths, and the report records source/config/city
-    SHA-256 hashes (file fingerprints), software versions, settings and the
-    dataset fingerprint. Repeating a run on unchanged inputs in the same
-    environment must produce identical bytes.
+1. We kept the study dates, coordinate tolerance, allowed missing records and
+   optional temperature screening limits in `config/preparation.json`. The
+   order of features in the GeoJSON gives each point its `point_id`, starting
+   at 0. City names must be unique and each Point must have valid longitude
+   and latitude coordinates.
+2. Before converting any values, the script reads the CSV fields as text and
+   checks the record widths and exact seven-column schemas. It rejects
+   duplicate headers, malformed records, empty files, ambiguous variables and
+   files with extra or missing columns.
+3. For the join, we renamed the source `time` field to `date`. The script
+   checks that dates are valid calendar dates in exactly `YYYY-MM-DD` format
+   and that IDs are integer-valued and belong to the city file. Dates outside
+   the study period and duplicate `(point_id, date)` keys fail before joining.
+4. The script reads temperatures and coordinates as numbers. A blank
+   temperature or any case variation of `NA`, `NaN`, `null`, `none` or
+   `N/A` is treated as missing. That is an error if the source row exists.
+   Other nonnumeric tokens, infinity and missing or nonfinite coordinates also
+   fail. Undocumented numeric sentinels such as -999 are left as numeric
+   values during parsing.
+5. We kept the grid cell coordinates supplied in each export. The script
+   checks that the city-point coordinates agree with the GeoJSON within the
+   configured tolerance (0.000001 degrees by default), that the grid coordinates
+   are within geographic bounds and that each point uses the same exported cell
+   throughout each file. The workflow keeps the existing city-to-grid assignment.
+6. We built the panel around a complete calendar for each configured city,
+   including leap days. The GeoJSON supplies the city names and canonical
+   coordinates, and each temperature file joins one-to-one on
+   `(point_id, date)`. Tmax and Tmin keep separate cell columns. If a source
+   row is absent, its temperature and cell fields stay blank and its missing
+   flags are set. The city coordinates still come from the GeoJSON, which also
+   supplies the output coordinates when the source differs within tolerance.
+7. The report counts dates found in both files, in just the Tmax or Tmin file,
+   or in neither. When both source rows are present, their grid coordinates
+   must agree and Tmin cannot exceed Tmax. The merged panel must have the
+   expected row count and unique city/date and point/date combinations.
+8. The full calendar also helps find missing records, including cases where a
+   city is missing entirely. Only the explicitly allowed missing keys appear
+   as warnings. Other missing keys or missing temperatures in rows that exist
+   fail validation. Guwahati on 2005-06-26 is allowed by default, and the script
+   checks for it in each file. If a corrected file includes the observation,
+   the script accepts it and reports it as present.
+9. We summarized coverage and missing values by city and year. The daily table
+   is sorted by `point_id` and then `date`, with fixed column order, uniform
+   dates and 17 significant digits for numeric values. The workflow carries the
+   temperatures through without rounding, imputation, averaging, interpolation,
+   outlier deletion or unit conversion.
+10. In the default run, the script checks the source metadata and grid, fits
+    the thresholds, adds the nullable indicators and builds the annual and
+    period summaries described in [methodology.md](methodology.md). The CSVs
+    and JSON/text reports are published only after validation. With `--skip-heat`,
+    the script publishes the preliminary outputs. The report records SHA-256
+    fingerprints for the source, configuration and city files, as well as the
+    software versions, settings and dataset fingerprint. The outputs omit run
+    timestamps and absolute input paths so that repeating a run with unchanged
+    inputs in the same environment produces identical bytes.
 
 ## Failure policy and quality-control bounds
 
 Exit status 0 means preparation passed (possibly with disclosed warnings).
 Status 1 means validation or file processing failed. Status 2 covers argument
 or output-path/report-writing errors. Validation failure writes a diagnostic
-report without publishing a new dataset. Previous CSVs remain unchanged; read
-the latest report's `status` and `dataset_published` before using an output.
-Each individual output is replaced atomically to avoid a half-written file;
-the directory as a whole is not a transactional filesystem operation.
+report without publishing a new dataset. Any previous CSVs stay in place, so
+the latest report's `status` and `dataset_published` show whether the most recent
+run published them.
+The pipeline replaces each output atomically to prevent partially written files.
+That guarantee applies to individual files.
 
 Writing into the repository's raw-data directory, or overwriting an input or
 configuration through an output-name collision, is blocked. Raw files are
 never edited by preparation.
 
-Celsius is established from IMD product documentation. Broad project screening
-bounds are now [-90, 60] Celsius, inclusive; these do not certify local physical
-plausibility. Config or `--temperature-min` / `--temperature-max` can override
-them. The final heat workflow additionally rejects the documented IMD 99.9
-missing sentinel and validates nearest documented grid nodes. These quality
-checks are separate from percentile-based warmth. Exact export clock-time
-alignment remains unverified, so no source-date shift is made. Source evidence
-and limitations are in [source-metadata.md](source-metadata.md).
+We used the IMD product documentation to interpret the values as Celsius. The
+default screening range of -90 to 60 degrees Celsius, inclusive, catches broad
+data errors. A value within that range can still be implausible for its location.
+The configuration or the `--temperature-min` and `--temperature-max` flags can
+change the range. The final heat workflow also rejects IMD's documented 99.9
+missing sentinel and checks for the nearest documented grid nodes. These checks
+are separate from the percentile-based heat measures. We kept the source dates
+as supplied because the exact time window for each date is unverified. The
+source evidence and limitations are recorded in [source-metadata.md](source-metadata.md).
 
 ## Output files and schema
 
@@ -145,9 +154,10 @@ The default workflow adds the three heat tables documented in
 | `tmax_missing`, `tmin_missing` | boolean | Whether that temperature is blank |
 | `temperature_pair_complete` | boolean | Both temperatures are present |
 
-CSV has no stored type metadata: flags serialize as `True` / `False`, missing
-numeric values as empty fields. JSON records the in-memory output dtypes. To
-reload with exact binary floating-point round-tripping in pandas, use:
+The CSV stores flags as `True` or `False` and leaves missing numeric values
+blank. The JSON report records the in-memory types because the CSV does not
+store them. This is how the table can be loaded in pandas while preserving
+the exact binary floating-point values.
 
 ```python
 import pandas as pd
@@ -163,9 +173,9 @@ configured dates.
 
 ## Real-data result (2026-10-31)
 
-The executed preparation produced 140,256 city-day rows: 16 cities over 8,766
-days, with 140,255 complete temperature pairs. Both raw files have 140,255 rows;
-there are no unmatched source records, duplicate keys, city-coordinate
+Our preparation run produced 140,256 city-day rows across 16 cities and 8,766
+days, with 140,255 complete temperature pairs. Each raw file has 140,255 rows.
+The checks found no unmatched source records, duplicate keys, city-coordinate
 disagreements, cross-file grid disagreements or Tmin-above-Tmax observations.
 The sole absent key is Guwahati, 2005-06-26, in both files. The complete output
 retains that row with blank temperatures and cell metadata. Coverage has 384
