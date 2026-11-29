@@ -1,17 +1,19 @@
 # Data dictionary (raw IMDWeb files)
 
-Structural facts about the two raw CSVs, checked with `src/audit_raw_data.py`. Only structure is described here; no analysis. The raw files are in `data/raw/` (see `data/README.md`).
+We used `src/audit_raw_data.py` to check the structure of the two raw CSVs. The
+files are in `data/raw/` (see `data/README.md`).
 
 ## Which file is which
 
-Identified from the **column names in each file's header**, not from the file names:
+We identified the temperature in each file from its column header.
 
 | Local file name (as downloaded) | Value column | Variable |
 |---|---|---|
 | `imdweb_B3KKauQB.csv` | `tmax` | Daily maximum temperature |
 | `imdweb_5PfvCU0D.csv` | `tmin` | Daily minimum temperature |
 
-IMDWeb generates a different random file name on each download, so always re-identify files by header.
+IMDWeb assigns a new random name each time a file is downloaded, so the column
+header is the reliable way to tell the two files apart.
 
 ## Columns
 
@@ -25,7 +27,11 @@ IMDWeb generates a different random file name on each download, so always re-ide
 | `tmax` | tmax file | Daily maximum temperature value |
 | `tmin` | tmin file | Daily minimum temperature value |
 
-**Units are not stated in either file; Celsius is established from the identified IMD product documentation.** No unit conversion is made. See [source-metadata.md](source-metadata.md) for evidence and the remaining export-date limitation. Values carry float32-style precision (e.g. 22.329999923706055) because of how they were exported.
+The units were missing from both CSVs. We treated the temperatures as Celsius
+based on the IMD product documentation and kept the exported values without
+conversion. The export format accounts for values such as `22.329999923706055`,
+which show float32-style precision. The source evidence and the limits on how
+we interpreted the export dates are recorded in [source-metadata.md](source-metadata.md).
 
 ## Observed structure
 
@@ -41,11 +47,18 @@ IMDWeb generates a different random file name on each download, so always re-ide
 | Match between files on (time, point_id) | exact (140,255 of 140,255) |
 | Rows where tmin > tmax | 0 |
 
-The pipeline preserves this date in a full calendar with blank temperatures and missing-record/value flags. It is the only allowed missing key in `config/preparation.json`; unexpected gaps fail. The default command now includes seasonal heat indicators; `--skip-heat` retains the preliminary workflow. See [preparation.md](preparation.md) and [heat-output-schema.md](heat-output-schema.md).
+We kept the row for the missing date in the full calendar. Both temperatures
+are blank, and the missing record and value flags are set. That is the only
+missing key allowed by `config/preparation.json`. Any other gap fails
+validation. The default run includes the seasonal heat indicators, and
+`--skip-heat` stops after preliminary preparation. The two workflows are
+described in [preparation.md](preparation.md) and [heat-output-schema.md](heat-output-schema.md).
 
 ## Study points
 
-Coordinates and grid cells are as they appear in the files. City names come from `config/cities.geojson`: its 16 points match the CSV point coordinates exactly, in `point_id` order (checked programmatically).
+We recorded the coordinates and grid cells as they appear in the files. The
+city names came from `config/cities.geojson`. We checked in code that its 16
+point coordinates match the CSV coordinates exactly in `point_id` order.
 
 | point_id | lat | lon | grid cell lat, lon (tmax file) | City (from cities.geojson) |
 |---|---|---|---|---|
@@ -66,4 +79,7 @@ Coordinates and grid cells are as they appear in the files. City names come from
 | 14 | 26.1445 | 91.7362 | 26.5, 91.5 | Guwahati |
 | 15 | 9.9312 | 76.2673 | 9.5, 76.5 | Kochi |
 
-The grid-coordinate fields are provided by the export. All 16 assignments match nearest nodes of IMD's documented grid in both variables, checked by the heat pipeline. This verifies coordinate consistency, not the interface's unpublished extraction code or city-scale representativeness.
+The heat workflow checked the exported grid coordinates for both variables.
+All 16 assignments matched the nearest nodes of IMD's documented grid. The
+export interface's extraction code is undocumented, and there is still some
+uncertainty about how well one grid value represents conditions across a city.

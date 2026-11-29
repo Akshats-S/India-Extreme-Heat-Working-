@@ -2,10 +2,9 @@ Data source: [India Meteorological Department, via IMDWeb](https://imdweb.lwcc.i
 
 # India extreme heat: final replication package
 
-Course: {{COURSE}} | Academic year: {{YEAR}}
-Team: {{TEAM}}
-Section: {{SECTION}}
-Final deadline: November 30, 2026 (course handout).
+Course: Introduction to Environmental Economics | Academic year: 2026-27
+Team: Akshat Srivastava; Krishna Reddy; Jatin Shetty
+Submission date: November 30, 2026.
 
 ## Research question and purpose
 
@@ -29,7 +28,7 @@ Run the complete preparation and analysis with one command:
     python src/run_project.py
 
 No raw-data download or manual spreadsheet editing is required because the
-original CSVs are bundled under the project's confirmed sharing arrangements.
+original CSVs are bundled in data/raw/.
 Dependency installation requires access to a package index or preinstalled
 matching packages. PACKAGE_CHECKS.json records working-source tests and
 standalone reproduction;
@@ -63,13 +62,7 @@ the later extension. Source evidence was checked October 31, 2026.
 
 ## Environmental economics relevance
 
-Comparing daytime/nighttime exposure supports research on adaptation timing,
-public cooling access, efficient private cooling, budget allocation and equity.
-The three completed candidate questions in RESEARCH_QUESTIONS.md connect the
-exposure dataset to cost-benefit/discounting, instrument comparison and
-treatment-effect reasoning. Each states the extra cost, population, outcome
-or policy data needed. This temperature-only package does not monetize damage
-or identify a policy's health effect.
+Comparing exposure during day and night helps study issues of the timing of adaptation, access to public cooling, efficient private cooling, budget allocation, and equity. The three final questions in RESEARCH_QUESTIONS.md relate the exposure dataset to cost-benefit analysis and discounting, instruments comparison, and treatment effects reasoning. Each of the three questions indicates what additional cost, population, outcome, or policy data would be needed. The temperature-focused package neither monetizes damages nor measures the effect of a policy on health.
 
 ## Every preparation and analysis step, in order
 
