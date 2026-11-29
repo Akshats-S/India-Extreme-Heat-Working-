@@ -75,8 +75,8 @@ The full-sample reference is retrospective and partly constrains aggregate excee
 - Four-specification sensitivity and the generated results note are documented in `analysis-guide.md`.
 - Exact export clock-time alignment remains an acknowledged evidence limitation; no date shift is inferred.
 - Preparation and plotting dependencies are pinned and installed successfully in a fresh isolated environment.
-- IMD attribution is complete; project data sharing is resolved. No new blanket software/data license is assigned by the replication package.
+- Data are from the India Meteorological Department, accessed through IMDWeb; attribution and source links are retained. No new blanket software/data license is assigned by this package.
 
 ## 6. Recorded choices
 
-The configuration records two output modes: (i) preliminary temperature-only preparation and (ii) the extended heat workflow. Both use point/date joins, the full calendar, retained grid metadata and explicit missingness without changing source temperatures. The final method follows the default settings outlined in Section 4. The analysis changes one setting at a time: the 95th percentile (P95), the 2001-2010 reference period and the 15-day window. These choices were implemented on 31 October 2026 and are protected by known-answer and real-data checks recorded in verification-log.md.
+The configuration records two output modes: (i) preliminary temperature-only preparation and (ii) the extended heat workflow. Both use point/date joins, the full calendar, retained grid metadata and explicit missingness without changing source temperatures. The final method follows the default settings outlined in Section 4. The analysis changes one setting at a time: the 95th percentile (P95), the 2001-2010 reference period and the 15-day window. These choices are covered by known-answer and real-data tests; the results are recorded in PACKAGE_CHECKS.json.

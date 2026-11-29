@@ -4,7 +4,7 @@ Data source: [India Meteorological Department, via IMDWeb](https://imdweb.lwcc.i
 
 Course: Introduction to Environmental Economics | Academic year: 2026-27
 Team: Akshat Srivastava; Krishna Reddy; Jatin Shetty
-Final deadline: November 30, 2026 (course handout).
+Submission date: November 30, 2026.
 
 ## Research question and purpose
 
@@ -28,7 +28,7 @@ Run the complete preparation and analysis with one command:
     python src/run_project.py
 
 No raw-data download or manual spreadsheet editing is required because the
-original CSVs are bundled under the project's confirmed sharing arrangements.
+original CSVs are bundled in data/raw/.
 Dependency installation requires access to a package index or preinstalled
 matching packages. PACKAGE_CHECKS.json records working-source tests and
 standalone reproduction;

@@ -71,5 +71,4 @@ even if a custom preparation configuration relaxes the broad upper bound.
 The original inputs passed separate checks for finite values, unique keys,
 full calendar coverage, nearest-grid agreement, grid agreement between files
 and Tmin <= Tmax. We kept the original CSVs at their full numerical precision.
-The data-sharing question for the project was resolved, and the replication
-packages retain the IMD attribution and source links.
+The replication package retains the IMD attribution and source links.

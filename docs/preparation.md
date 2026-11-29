@@ -17,8 +17,7 @@ The preparation command checks both raw files, builds and validates the
 merged panel, fits the fixed seasonal thresholds and writes all seven outputs.
 The same command with `--skip-heat` runs the original temperature-only workflow.
 All preparation takes place in the script, so we did not need to edit a
-spreadsheet. The repository and assessment packages include the two original CSVs. Both packages passed tests from a clean staging directory
-and reproduced the outputs after extraction.
+spreadsheet. The package includes the two original CSVs, and the outputs were reproduced after extraction from a clean copy.
 
 Defaults are relative to the script's repository, so the command also works
 when called by its absolute path from another directory. The following example
@@ -128,8 +127,7 @@ source evidence and limitations are recorded in [source-metadata.md](source-meta
 
 ## Output files and schema
 
-The four shared/preliminary files below go into `data/processed/` and are
-git-ignored in the working repository and committed in submission copies.
+The four shared/preliminary files below go into `data/processed/`.
 The default workflow adds the three heat tables documented in
 [heat-output-schema.md](heat-output-schema.md), and appends five daily columns.
 `--skip-heat` produces only the four preliminary files.
@@ -183,4 +181,4 @@ city-year rows. The heat workflow also produced 5,856 threshold rows, 384 annual
 and 16 period-comparison rows. All city-years pass coverage rules. Validation
 passes with disclosed warnings for known source gaps, export date alignment,
 the project-relative reference method and the documented station-network
-change. Automated checks do not claim independent human sign-off.
+change.
